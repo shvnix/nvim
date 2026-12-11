@@ -29,6 +29,25 @@ vim.opt.hlsearch = true
 vim.opt.splitright = true
 vim.opt.splitbelow = true
 
+-- Automatically reload files changed outside Neovim
+vim.opt.autoread = true
+
+vim.api.nvim_create_autocmd({
+    "FocusGained",
+    "BufEnter",
+    "TermClose",
+}, {
+    pattern = "*",
+    command = "checktime",
+})
+
+-- Periodically check for external file changes (every 1 second)
+local checktime_timer = vim.uv.new_timer()
+
+checktime_timer:start(1000, 1000, vim.schedule_wrap(function()
+    vim.cmd("checktime")
+end))
+
 -- Lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 vim.opt.rtp:prepend(lazypath)

@@ -11,6 +11,7 @@ nvim/
 └── lua/
     ├── config/
     └── plugins/
+        ├── autopairs.lua
         ├── completion.lua
         ├── dashboard.lua
         ├── lsp.lua
@@ -86,6 +87,7 @@ On the first launch, `lazy.nvim` will automatically install the configured plugi
 
 | Plugin Configuration | Purpose |
 |---|---|
+| `autopairs.lua` | Automatically closes brackets, parentheses, braces, and quotes |
 | `completion.lua` | Code completion |
 | `dashboard.lua` | Startup dashboard |
 | `lsp.lua` | Language Server Protocol |
